@@ -1,1 +1,319 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Public Sentiment | Visual Archive</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #f4f1eb;
+      color: #202020;
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #171717;
+      color: white;
+      padding: 22px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    .hero {
+      background: #202020;
+      color: white;
+      padding: 105px 9%;
+    }
+
+    .eyebrow {
+      color: #c9a96e;
+      font-size: 12px;
+      letter-spacing: 3px;
+      font-weight: bold;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 1.05;
+      max-width: 750px;
+      margin: 22px 0;
+    }
+
+    .hero p {
+      color: #d1d1d1;
+      max-width: 600px;
+      margin-bottom: 30px;
+    }
+
+    .button {
+      display: inline-block;
+      background: #c9a96e;
+      color: #171717;
+      padding: 13px 22px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    section {
+      padding: 75px 9%;
+    }
+
+    .section-label {
+      color: #967541;
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 2px;
+      font-weight: bold;
+    }
+
+    h2 {
+      font-size: 34px;
+      margin: 10px 0 15px;
+    }
+
+    .intro {
+      max-width: 680px;
+      color: #555;
+      margin-bottom: 35px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .artwork {
+      background: white;
+      border: 1px solid #e5e0d6;
+    }
+
+    .artwork img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .artwork-info {
+      padding: 20px;
+    }
+
+    .category {
+      color: #967541;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .artwork h3 {
+      margin: 7px 0;
+      font-size: 20px;
+    }
+
+    .artwork p {
+      font-size: 13px;
+      color: #666;
+    }
+
+    .text-link {
+      display: inline-block;
+      margin-top: 14px;
+      color: #795b2b;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .about {
+      background: #e9e4da;
+    }
+
+    .contribute {
+      background: #171717;
+      color: white;
+      text-align: center;
+    }
+
+    .contribute p {
+      color: #ccc;
+      max-width: 600px;
+      margin: 15px auto 25px;
+    }
+
+    footer {
+      background: #111;
+      color: #aaa;
+      text-align: center;
+      padding: 25px;
+      font-size: 12px;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 20px 6%;
+      }
+
+      .hero {
+        padding: 75px 7%;
+      }
+
+      section {
+        padding: 55px 7%;
+      }
+
+      nav {
+        gap: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">PUBLIC SENTIMENT.</div>
+
+  <nav>
+    <a href="#explore">Explore</a>
+    <a href="#about">About</a>
+    <a href="#contribute">Contribute</a>
+  </nav>
+</header>
+
+<main>
+
+  <div class="hero">
+    <div class="eyebrow">A COMMUNITY VISUAL ARCHIVE</div>
+
+    <h1>The politics of public space.</h1>
+
+    <p>
+      Documenting the messages, histories, and ideas expressed
+      through public art, monuments, architecture, and the
+      spaces we share.
+    </p>
+
+    <a href="#explore" class="button">
+      EXPLORE THE ARCHIVE →
+    </a>
+  </div>
+
+  <section id="explore">
+
+    <div class="section-label">The Collection</div>
+
+    <h2>Recently Documented</h2>
+
+    <p class="intro">
+      Explore visual expressions that communicate political,
+      social, and cultural ideas across public spaces.
+    </p>
+
+    <div class="gallery">
+
+      <article class="artwork">
+        <img
+          src="submissions/murals/the-peoples-wall/artwork.jpg"
+          alt="The People's Wall artwork"
+        >
+
+        <div class="artwork-info">
+          <div class="category">Murals & Street Art</div>
+
+          <h3>The People's Wall</h3>
+
+          <p>A community-submitted archive entry.</p>
+
+          <a
+            class="text-link"
+            href="submissions/murals/the-peoples-wall/README.md"
+          >
+            VIEW DOCUMENTATION →
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="about" id="about">
+
+    <div class="section-label">Our Purpose</div>
+
+    <h2>Public space tells a story.</h2>
+
+    <p class="intro">
+      Public Sentiment is a community-driven archive exploring
+      how visual expression shapes collective memory, represents
+      identity, challenges institutions, and communicates
+      political ideas.
+
+      Through photography and community documentation, we aim
+      to preserve the messages embedded in the spaces we share.
+    </p>
+
+  </section>
+
+  <section class="contribute" id="contribute">
+
+    <div class="section-label">Become a Contributor</div>
+
+    <h2>Help document the world around you.</h2>
+
+    <p>
+      Have you encountered a mural, monument, installation,
+      or structure with a meaningful political or cultural
+      message? Share it with the archive.
+    </p>
+
+    <a
+      class="button"
+      href="https://github.com/Dakarai974/public-sentiment/issues/new?template=artwork-submission.yml"
+    >
+      SUBMIT AN ARTWORK →
+    </a>
+
+  </section>
+
+</main>
+
+<footer>
+  PUBLIC SENTIMENT © 2026
+  <br>
+  Documenting the messages embedded in the spaces we share.
+</footer>
+
+</body>
+</html>
+
