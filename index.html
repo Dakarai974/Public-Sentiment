@@ -229,43 +229,74 @@
     </a>
   </div>
 
-  <section id="explore">
+  
+<section id="explore">
 
-    <div class="section-label">The Collection</div>
+  <div class="section-label">The Collection</div>
 
-    <h2>Recently Documented</h2>
+  <h2>Explore the Archive</h2>
 
-    <p class="intro">
-      Explore visual expressions that communicate political,
-      social, and cultural ideas across public spaces.
-    </p>
+  <p class="intro">
+    Discover artwork, monuments, and structures documenting
+    political, social, and cultural expression.
+  </p>
 
-    <div class="gallery">
+  <input
+    type="search"
+    id="archiveSearch"
+    placeholder="Search artwork or location..."
+    style="width:100%; padding:14px; margin-bottom:20px;
+    border:1px solid #ccc; font-size:15px;"
+  >
 
-      <article class="artwork">
-        <img
-          src="submissions/murals/the-peoples-wall/artwork.jpg"
-          alt="The People's Wall artwork"
+  <div class="filters" style="display:flex; flex-wrap:wrap;
+  gap:10px; margin-bottom:25px;">
+
+    <button class="button filter-btn" data-filter="all">All</button>
+    <button class="button filter-btn" data-filter="murals">Murals</button>
+    <button class="button filter-btn" data-filter="monuments">Monuments</button>
+    <button class="button filter-btn" data-filter="installations">Installations</button>
+    <button class="button filter-btn" data-filter="architecture">Architecture</button>
+
+  </div>
+
+  <div class="gallery" id="artworkGallery">
+
+    <article class="artwork"
+      data-category="murals"
+      data-search="the people's wall austin texas murals street art">
+
+      <img
+        src="submissions/murals/the-peoples-wall/artwork.jpg"
+        alt="The People's Wall"
+      >
+
+      <div class="artwork-info">
+
+        <div class="category">Murals & Street Art</div>
+
+        <h3>The People's Wall</h3>
+
+        <p>A community-documented artwork in Austin, Texas.</p>
+
+        <a
+          class="text-link"
+          href="https://github.com/Dakarai974/public-sentiment/blob/main/submissions/murals/the-peoples-wall/README.md"
         >
+          VIEW ARTWORK →
+        </a>
 
-        <div class="artwork-info">
-          <div class="category">Murals & Street Art</div>
+      </div>
+    </article>
 
-          <h3>The People's Wall</h3>
+  </div>
 
-          <p>A community-submitted archive entry.</p>
+  <p id="noResults" style="display:none; margin-top:25px;">
+    No artwork matches your search.
+  </p>
 
-          <a
-            class="text-link"
-            href="submissions/murals/the-peoples-wall/README.md"
-          >
-            VIEW DOCUMENTATION →
-          </a>
-        </div>
-      </article>
+</section>
 
-    </div>
-  </section>
 
   <section class="about" id="about">
 
@@ -313,6 +344,51 @@
   <br>
   Documenting the messages embedded in the spaces we share.
 </footer>
+
+<script>
+  const searchInput = document.getElementById("archiveSearch");
+  const cards = document.querySelectorAll(".artwork");
+  const filterButtons = document.querySelectorAll(".filter-btn");
+  const noResults = document.getElementById("noResults");
+
+  let activeCategory = "all";
+
+  function updateGallery() {
+    const search = searchInput.value.toLowerCase();
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+      const category = card.dataset.category;
+      const searchable = card.dataset.search.toLowerCase();
+
+      const categoryMatch =
+        activeCategory === "all" ||
+        category === activeCategory;
+
+      const searchMatch = searchable.includes(search);
+
+      const visible = categoryMatch && searchMatch;
+
+      card.style.display = visible ? "block" : "none";
+
+      if (visible) visibleCount++;
+    });
+
+    noResults.style.display =
+      visibleCount === 0 ? "block" : "none";
+  }
+
+  filterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      activeCategory = button.dataset.filter;
+      updateGallery();
+    });
+  });
+
+  searchInput.addEventListener("input", updateGallery);
+</script>
+</body>
+</html>
 
 </body>
 </html>
