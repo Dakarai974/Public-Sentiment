@@ -1,0 +1,87 @@
+
+name: Artwork Submission
+description: Submit a photograph of public art or a structure with political, social, or cultural significance.
+title: "[Artwork Submission]: "
+labels: ["artwork submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for contributing to Public Sentiment!
+        Please provide information about the artwork or structure.
+        Your submission will be reviewed before being added to the archive.
+
+  - type: input
+    id: artwork_title
+    attributes:
+      label: Artwork or Structure Title
+      description: What is the artwork or structure called?
+      placeholder: Enter a title
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Murals and Street Art
+        - Monuments and Memorials
+        - Installations and Sculptures
+        - Architecture and Structures
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: location
+    attributes:
+      label: Location
+      description: Where can this artwork or structure be found?
+      placeholder: City, State, Country
+    validations:
+      required: true
+
+  - type: input
+    id: artist
+    attributes:
+      label: Artist or Creator
+      description: Provide the artist's name if known.
+    validations:
+      required: false
+
+  - type: textarea
+    id: caption
+    attributes:
+      label: Caption and Interpretation
+      description: Explain what the artwork communicates and why it is significant.
+      placeholder: Describe the political, social, or cultural message.
+    validations:
+      required: true
+
+  - type: textarea
+    id: historical_context
+    attributes:
+      label: Historical Context and Sources
+      description: Include relevant history, references, or links.
+    validations:
+      required: false
+
+  - type: textarea
+    id: image
+    attributes:
+      label: Image Submission
+      description: |
+        Upload your image by dragging and dropping it into this field.
+        Only submit images you have permission to share.
+      placeholder: Attach your image here.
+    validations:
+      required: true
+
+  - type: input
+    id: contributor
+    attributes:
+      label: Contributor Name or Username
+      description: Your name or preferred username.
+    validations:
+      required: false
